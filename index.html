@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn DS Easy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f6f7fb;--paper:#fff;--ink:#202638;--muted:#758095;--line:#e7eaf1;--violet:#6558d3;--pale:#f0efff;--green:#24966c;--orange:#e9a04b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#eeedff 0,transparent 34%),linear-gradient(180deg,#f8f9ff 0%,#f5f7fb 55%,#f8f9fc 100%);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.7}
+button,select,input{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:25px 22px 65px}header{position:sticky;top:0;z-index:5;padding:10px 0;background:#f7f8fcdd;backdrop-filter:blur(14px)}.brand{letter-spacing:-.3px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{width:39px;height:39px;border-radius:13px;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:22px}
+header small{display:block;color:var(--muted);font-size:10px;font-weight:400}.back{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;color:#59647a;font-size:12px}
+h1{font-size:clamp(25px,4vw,35px);margin:0 0 7px;line-height:1.3}h2{font-size:20px;margin:0 0 8px}h3{font-size:15px;margin:0 0 5px}
+.eyebrow{font-size:10px;font-weight:800;color:var(--violet);letter-spacing:.7px;text-transform:uppercase}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.view{display:none}.view.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.group-grid,.item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.group-card,.item-card{border:1px solid #e6e8f2;background:linear-gradient(145deg,#fff,#fcfcff);border-radius:18px;padding:20px;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s;color:var(--ink);box-shadow:0 8px 24px #252d4206}
+.group-card:hover,.item-card:hover{transform:translateY(-2px);border-color:#c9c4f4;box-shadow:0 10px 26px #25204a0c}
+.symbol{width:42px;height:42px;border-radius:13px;background:var(--pale);color:var(--violet);display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+.group-card p,.item-card p{font-size:12px;color:var(--muted);margin:3px 0 0}.go{display:block;color:var(--violet);font-size:11px;font-weight:700;margin-top:11px}
+.panel{background:#ffffffed;border:1px solid #e6e8f2;border-radius:19px;padding:21px;margin:14px 0;box-shadow:0 12px 32px #252d4209}
+.panel p{font-size:13px;color:#667187}.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:13px 0}
+select,input{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;font-size:12px;color:var(--ink)}
+.btn{border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:700}.primary{background:var(--violet);color:#fff}.soft{background:var(--pale);color:var(--violet)}.plain{background:#f2f4f8;color:#59647a}
+.stage{height:215px;display:flex;align-items:end;justify-content:center;gap:8px;direction:ltr;background:#fafbfe;border:1px solid var(--line);border-radius:13px;padding:15px 14px 28px}
+.bar{flex:1;max-width:54px;min-width:12px;border-radius:7px 7px 2px 2px;background:#aaa3ee;position:relative;transition:height .22s,background .2s}.bar.active{background:var(--orange)}.bar.done{background:#54b88d}.bar span{position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);font-size:10px;color:#758095}
+.status{font-size:11px;color:var(--muted);min-height:22px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{font-size:11px;color:#8993a2;background:#fafbfc}
+.big{direction:ltr;display:inline-block;background:var(--pale);color:#5d51c1;border-radius:6px;padding:1px 7px;font-family:monospace}
+.note{border-left:3px solid var(--violet);background:#f6f5ff;color:#5e5884;padding:11px 13px;border-radius:9px;font-size:12px;margin-top:13px}
+.code{direction:ltr;text-align:left;background:#171b2a;color:#e0e6f4;border-radius:11px;padding:14px;overflow:auto;font:12px/1.9 Consolas,monospace;white-space:pre}
+.treebox{background:#fafbfe;border:1px solid var(--line);border-radius:13px;padding:10px;display:flex;justify-content:center;overflow:auto}
+.tree-svg{width:100%;max-width:580px;min-width:300px;height:225px}.node{fill:#fff;stroke:#9b93df;stroke-width:2;transition:.2s}.node.current{fill:#ffe6c4;stroke:#e79b3f;stroke-width:3}.node.visited{fill:#dff5e9;stroke:#39a878}.node-text{font:13px Inter,Arial;fill:#403879;text-anchor:middle;dominant-baseline:middle}
+.output{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.output span{background:var(--pale);color:var(--violet);padding:4px 9px;border-radius:8px;font-size:12px;font-weight:700}
+.diagram{min-height:120px;background:#fafbfe;border:1px solid var(--line);border-radius:13px;padding:18px;display:flex;align-items:center;justify-content:center;gap:9px;overflow:auto}
+.cell{min-width:48px;height:48px;border:1px solid #aaa3ee;background:#f0efff;color:#5549b8;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;position:relative}
+.cell small{position:absolute;top:-23px;font-size:9px;color:#8791a1;font-weight:400}
+.link{color:#8e87d7;font-size:20px}.stack{display:flex;flex-direction:column-reverse;gap:5px;border-bottom:4px solid #a7aebc;padding:0 12px 8px}.stack .cell{height:34px;min-width:92px}.queue{display:flex;align-items:center;gap:6px}.queue-label{font-size:10px;color:var(--muted);white-space:nowrap}
+.ds-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.ds-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.ds-card p{font-size:12px;color:var(--muted)}.ds-card .diagram{margin-top:12px}
+#bstCanvas{width:100%;height:280px;background:#fafbfe;border:1px solid var(--line);border-radius:13px}
+footer{border-top:1px solid var(--line);padding-top:18px;margin-top:38px;color:#8b94a5;font-size:11px;text-align:center}button:focus-visible{outline:3px solid #aaa3ee;outline-offset:3px}.group-card:active,.item-card:active,.btn:active{transform:scale(.985)}
+@media(max-width:760px){.wrap{padding:18px 14px 45px}.group-grid,.item-grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.ds-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.group-grid,.item-grid{grid-template-columns:1fr}.panel{padding:14px}.wrap{padding-left:12px;padding-right:12px}h1{font-size:27px}.stage{height:185px}.controls .btn{flex:1}.tree-svg{min-width:270px}}
+
+/* Color system and responsive visual polish */
+:root{--violet:#6256d8;--pale:#eeedff;--mint:#dff7ed;--mint-ink:#167a59;--amber:#fff0d9;--amber-ink:#a85c13;--sky:#e5f3ff;--ink:#20263a}
+body{background:radial-gradient(ellipse at 8% 8%,rgba(119,103,238,.13),transparent 30%),radial-gradient(ellipse at 92% 18%,rgba(56,189,148,.10),transparent 28%),linear-gradient(180deg,#f8f9ff,#f4f7fb)}
+.logo{background:linear-gradient(135deg,#7468ec,#5146bc);box-shadow:0 7px 18px #6256d844}
+.group-card,.item-card,.ds-card{box-shadow:0 8px 24px #35405d08}
+.group-card:hover,.item-card:hover,.ds-card:hover{box-shadow:0 15px 34px #39456a16;border-color:#d6d2fb}
+.symbol{background:linear-gradient(145deg,#eeedff,#e6f4ff);box-shadow:inset 0 1px #fff}
+.btn{transition:transform .16s,box-shadow .16s,filter .16s}
+.btn:hover{filter:brightness(1.05);box-shadow:0 6px 15px #3a3b6017}
+.btn.primary{background:linear-gradient(135deg,#7468e8,#574bc6)}
+.btn.soft{background:#eeedff;color:#5a50c5}
+.traversal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.traversal-card{background:linear-gradient(150deg,#fff,#fbfcff);border:1px solid #e3e8f2;border-radius:20px;padding:19px;box-shadow:0 10px 28px #35405d0a;transition:transform .2s,box-shadow .2s,border-color .2s;min-width:0}
+.traversal-card:hover{transform:translateY(-3px);box-shadow:0 16px 35px #35405d15;border-color:#d1cdf8}
+.traversal-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.traversal-card-head h2{display:inline-block;margin:0 0 0 9px;vertical-align:middle}
+.traversal-index{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#eeedff;color:#6256d8;font-size:11px;font-weight:800;vertical-align:middle}
+.order-pill{font-size:10px;font-weight:700;color:#347b6b;background:#e5f7f0;border:1px solid #d4f0e5;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.traversal-card>p{min-height:44px;font-size:12px;color:#748095;margin:12px 0}
+.traversal-tree{background:linear-gradient(145deg,#f8faff,#f6f7ff);border-color:#e8ebf5;padding:8px}
+.traversal-controls{display:flex;gap:8px;margin-top:12px}
+.traversal-controls .btn{min-width:94px}
+.traversal-status{background:#f6f7fc;border-radius:9px;padding:7px 10px;margin-top:10px;color:#5f6b80}
+.traversal-output{min-height:30px}
+.traversal-tree .node{fill:#fff;stroke:#8d83e5;stroke-width:2.5;filter:drop-shadow(0 2px 3px #4e46a21c);transition:fill .25s,stroke .25s,filter .25s}
+.traversal-tree .node.visited{fill:#dff7ed;stroke:#35a77d}
+.traversal-tree .node.current{fill:#ffe9c9;stroke:#e79b3f;stroke-width:3.5;filter:drop-shadow(0 0 7px #f4b65d77)}
+.traversal-tree .node-text{fill:#403879;font-weight:700}
+.output span{background:#eeedff;color:#5a50c5}
+.output span:nth-child(3n+2){background:#e5f7f0;color:#247b5d}
+.output span:nth-child(3n){background:#fff0d9;color:#9a5c19}
+.treebox{background:linear-gradient(145deg,#fafbff,#f5f7ff);border-color:#e6eaf4}
+.note{border-left-color:#6b60d9;background:linear-gradient(90deg,#f0efff,#f7f8ff);color:#5d5888}
+button:focus-visible{outline:3px solid #aaa3ee;outline-offset:3px}
+@media(max-width:820px){.traversal-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.traversal-card{padding:14px}.traversal-card-head{align-items:flex-start}.order-pill{white-space:normal}.traversal-card>p{min-height:0}.traversal-controls .btn{flex:1}.traversal-tree .tree-svg{min-width:260px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Learn DS Easy — modern learning palette refresh */
+:root{
+ --bg:#f4f7ff;--paper:#ffffff;--ink:#17243b;--muted:#64748b;--line:#e2e8f4;
+ --violet:#7257e8;--pale:#f0edff;--green:#0f9f83;--orange:#f59e0b;
+ --blue:#2878e8;--cyan:#16a6c5;--pink:#e85d9e;--coral:#ef765f;
+ --shadow:0 16px 42px rgba(39,55,96,.09);
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 2% 5%,rgba(114,87,232,.16),transparent 29%),
+  radial-gradient(ellipse at 96% 8%,rgba(22,166,197,.13),transparent 26%),
+  radial-gradient(ellipse at 80% 92%,rgba(232,93,158,.09),transparent 30%),
+  linear-gradient(145deg,#f8faff 0%,#f2f6ff 48%,#fbf7ff 100%);
+ color:var(--ink);letter-spacing:-.12px
+}
+.wrap{max-width:1240px;padding:24px 26px 72px}
+header{
+ padding:12px 16px;margin:0 -4px 34px;border:1px solid rgba(220,228,245,.85);
+ border-radius:18px;background:rgba(255,255,255,.78);
+ box-shadow:0 8px 28px rgba(36,54,94,.06);backdrop-filter:blur(18px)
+}
+.brand{font-size:15px;letter-spacing:-.5px}
+.logo{
+ background:linear-gradient(135deg,#7257e8 0%,#397fe9 55%,#16a6c5 100%);
+ box-shadow:0 7px 18px rgba(91,91,220,.25);border-radius:14px
+}
+header small{font-size:10px;letter-spacing:.25px}
+.back{border-color:#dfe6f3;background:#fff;transition:.2s}
+.back:hover{background:#f0edff;color:#6046d8;border-color:#cfc5ff}
+h1{font-size:clamp(29px,4.2vw,42px);letter-spacing:-1.35px;font-weight:800}
+h2{font-size:21px;letter-spacing:-.5px;font-weight:800}
+h3{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.eyebrow{color:#6651d8;letter-spacing:1.35px;font-size:10px}
+.sub{font-size:14px;line-height:1.75;max-width:720px}
+.group-grid,.item-grid{gap:17px;margin-top:26px}
+.group-card,.item-card{
+ --accent:#7257e8;--tint:#f0edff;
+ position:relative;overflow:hidden;border:1px solid #e3e8f4;
+ background:linear-gradient(145deg,#fff 0%,#fff 58%,var(--tint) 160%);
+ border-radius:21px;padding:22px;min-height:158px;
+ box-shadow:0 8px 25px rgba(39,55,96,.055);
+ transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease
+}
+.group-card:before,.item-card:before{
+ content:"";position:absolute;left:0;top:0;width:100%;height:4px;
+ background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent),white 42%))
+}
+.group-card:after,.item-card:after{
+ content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+ right:-48px;bottom:-62px;background:var(--tint);opacity:.85;pointer-events:none
+}
+.group-card:hover,.item-card:hover{
+ transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent),white 58%);
+ box-shadow:0 18px 38px rgba(39,55,96,.12)
+}
+.group-card:nth-child(6n+1),.item-card:nth-child(6n+1){--accent:#7257e8;--tint:#f0edff}
+.group-card:nth-child(6n+2),.item-card:nth-child(6n+2){--accent:#168eae;--tint:#e5f8fc}
+.group-card:nth-child(6n+3),.item-card:nth-child(6n+3){--accent:#e45c91;--tint:#fff0f6}
+.group-card:nth-child(6n+4),.item-card:nth-child(6n+4){--accent:#168c72;--tint:#e7f8f1}
+.group-card:nth-child(6n+5),.item-card:nth-child(6n+5){--accent:#d58a19;--tint:#fff6e5}
+.group-card:nth-child(6n),.item-card:nth-child(6n){--accent:#3978dc;--tint:#eaf2ff}
+.symbol{
+ width:48px;height:48px;border-radius:15px;background:var(--tint);color:var(--accent);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent),white 84%);
+ font-size:23px;margin-bottom:15px
+}
+.group-card p,.item-card p{font-size:12.5px;line-height:1.65;position:relative;z-index:1}
+.go{color:var(--accent);font-size:11px;letter-spacing:.15px;position:relative;z-index:1}
+.panel{
+ background:rgba(255,255,255,.92);border:1px solid #e2e8f4;border-radius:21px;
+ padding:23px;box-shadow:var(--shadow);margin:16px 0
+}
+.panel p{line-height:1.8}
+.cols{gap:17px}
+.controls{gap:10px;margin:16px 0}
+select,input{
+ border:1px solid #dce4f2;background:#fff;border-radius:11px;padding:9px 12px;
+ box-shadow:0 2px 6px rgba(35,55,95,.025);transition:border-color .2s,box-shadow .2s
+}
+select:focus,input:focus{outline:none;border-color:#8b78ed;box-shadow:0 0 0 3px rgba(114,87,232,.14)}
+.btn{
+ border-radius:11px;padding:9px 15px;font-size:12px;font-weight:800;
+ transition:transform .18s,box-shadow .18s,filter .18s
+}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.12)}
+.btn:active{transform:translateY(0)}
+.primary{background:linear-gradient(135deg,#7257e8,#4d7de8);color:#fff;box-shadow:0 6px 15px rgba(94,94,220,.22)}
+.soft{background:#efedff;color:#6048d2;border:1px solid #e0dbff}
+.plain{background:#f1f5fb;color:#506078;border:1px solid #e5ebf4}
+.stage{
+ background:linear-gradient(145deg,#f5f8ff,#f0f5ff);border:1px solid #e1e9f7;
+ border-radius:16px;box-shadow:inset 0 1px 0 #fff
+}
+.bar{background:linear-gradient(180deg,#9d8df6,#6f65df);box-shadow:0 4px 10px rgba(105,92,218,.12)}
+.bar.active{background:linear-gradient(180deg,#ffc45c,#f39a22);box-shadow:0 4px 14px rgba(243,154,34,.24)}
+.bar.done{background:linear-gradient(180deg,#54c9a7,#159b7d);box-shadow:0 4px 12px rgba(21,155,125,.18)}
+.status{font-size:12px;color:#62718a}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #e7ecf5;border-radius:12px}
+td,th{padding:11px 12px;border-bottom:1px solid #e9eef6}
+th{background:#f1f5ff;color:#52617c;font-weight:800}
+tr:last-child td{border-bottom:0}
+.big{background:#eeeaff;color:#614bd2;border:1px solid #e1dcff;border-radius:7px}
+.note{
+ border-left:4px solid #7257e8;
+ background:linear-gradient(100deg,#f1efff,#f7f8ff);color:#514a82;
+ border-radius:10px;padding:12px 15px
+}
+.code{box-shadow:0 12px 26px rgba(15,23,42,.14);border:1px solid #2b3450}
+.treebox{
+ background:radial-gradient(ellipse at 50% 0%,#f0edff 0%,#f8faff 65%);
+ border:1px solid #e3e8f5;border-radius:16px
+}
+.node{fill:#fff;stroke:#8b78e8;stroke-width:2.5;filter:drop-shadow(0 3px 3px rgba(62,70,130,.10))}
+.node.current{fill:#ffe4ad;stroke:#e99a20;stroke-width:3.5}
+.node.visited{fill:#c9f3e5;stroke:#159b7d}
+.node-text{fill:#403879;font-weight:700}
+.output span{
+ background:linear-gradient(135deg,#efedff,#eaf5ff);color:#5d4acb;
+ border:1px solid #e3e5ff;border-radius:9px;padding:5px 10px
+}
+.diagram{background:linear-gradient(145deg,#f5f8ff,#f1faff);border:1px solid #e1eaf5;border-radius:16px}
+.cell{
+ border:1px solid #a99cf0;background:linear-gradient(145deg,#f1efff,#e7eaff);
+ color:#5545b8;border-radius:12px;box-shadow:0 4px 10px rgba(89,75,180,.08)
+}
+.link{color:#6b83d8}
+.stack{border-color:#7c8da8}
+footer{color:#8995a9}
+button:focus-visible,.group-card:focus-visible,.item-card:focus-visible{
+ outline:3px solid rgba(75,126,232,.45);outline-offset:3px
+}
+@media(max-width:760px){
+ .wrap{padding:16px 15px 48px}
+ header{margin:0 0 26px;padding:10px 12px;border-radius:15px}
+ .group-grid,.item-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .group-card,.item-card{padding:17px;border-radius:17px}
+ .panel{padding:17px;border-radius:17px}
+ .cols{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .group-grid,.item-grid{grid-template-columns:1fr}
+ h1{font-size:29px}
+ .group-card,.item-card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* Floating lesson navigation and focused pseudocode */
+.group-grid{gap:20px}
+.group-card,.item-card{
+ border:1px solid rgba(218,227,243,.95)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(248,250,255,.96))!important;
+ border-radius:23px!important;padding:23px!important;
+ box-shadow:0 12px 30px rgba(44,61,102,.075),0 2px 6px rgba(44,61,102,.035)!important;
+ transform:translateY(0);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease!important;
+}
+.group-card:hover,.item-card:hover{transform:translateY(-7px)!important;box-shadow:0 22px 42px rgba(44,61,102,.14)!important}
+.group-card:active,.item-card:active{transform:translateY(-2px)!important}
+.group-card .symbol,.item-card .symbol{width:50px;height:50px;border-radius:16px;box-shadow:0 6px 16px rgba(80,85,160,.09)}
+.sort-visual-panel,.pseudocode-panel{border-radius:22px;box-shadow:0 14px 34px rgba(44,61,102,.08)}
+.sort-stage{border-radius:17px}
+.pseudo-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pseudo-head h2{margin:0}
+.code-tag{font-size:9px;font-weight:800;letter-spacing:1px;color:#6b58d8;background:#f0edff;border:1px solid #e3ddff;padding:5px 9px;border-radius:20px}
+.pseudo-code{direction:ltr;text-align:left;white-space:pre;overflow:auto;margin:15px 0 0;padding:19px 21px;border-radius:16px;
+ background:linear-gradient(135deg,#18243d,#202d4a);color:#e5edff;border:1px solid #344463;
+ font:13px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ds-card{border-radius:20px;box-shadow:0 12px 28px rgba(44,61,102,.07)}
+.ds-card:has(.heapify-card){border-color:#f1d9e7}
+.notation-guide{border-radius:24px;box-shadow:0 16px 38px rgba(44,61,102,.08)}
+.notation-card{border-radius:17px;box-shadow:0 8px 20px rgba(44,61,102,.055)}
+@media(max-width:760px){.group-grid,.item-grid{gap:13px}.group-card,.item-card{padding:18px!important}.pseudo-code{font-size:11px;padding:15px}}
+
+
+/* v9 responsive cleanup and compact floating lesson launcher */
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+.wrap{width:min(100%,1240px);margin-inline:auto}
+main,.view,.panel,.ds-card,.traversal-card{min-width:0}
+.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:clamp(28px,6vh,64px) auto 0;max-width:980px}
+.lesson-tile{--tile:#7257e8;--tile-bg:#f0edff;position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:104px;width:100%;padding:20px 22px;border:1px solid color-mix(in srgb,var(--tile),white 82%);border-radius:20px;background:linear-gradient(145deg,#fff 5%,var(--tile-bg) 170%);color:#24314a;text-align:left;font:800 clamp(14px,1.5vw,17px)/1.3 Inter,Arial,sans-serif;box-shadow:0 12px 28px rgba(38,55,96,.075),0 2px 6px rgba(38,55,96,.035);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.lesson-tile:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;border-radius:20px 0 0 20px;background:var(--tile)}
+.lesson-tile:after{content:"";position:absolute;z-index:-1;width:90px;height:90px;right:-34px;bottom:-48px;border-radius:50%;background:var(--tile-bg)}
+.lesson-tile:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(38,55,96,.13);border-color:color-mix(in srgb,var(--tile),white 55%)}
+.lesson-tile:focus-visible{outline:3px solid color-mix(in srgb,var(--tile),white 35%);outline-offset:3px}
+.tile-mark{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:12px;background:var(--tile);color:white;font-size:10px;letter-spacing:.4px;box-shadow:0 5px 12px color-mix(in srgb,var(--tile),transparent 72%)}
+.tile-violet{--tile:#7659e8;--tile-bg:#f0edff}.tile-blue{--tile:#3984e8;--tile-bg:#eaf3ff}.tile-coral{--tile:#ed795f;--tile-bg:#fff0eb}.tile-teal{--tile:#159e91;--tile-bg:#e7f8f4}.tile-pink{--tile:#df609e;--tile-bg:#fff0f7}.tile-amber{--tile:#d99121;--tile-bg:#fff6e5}
+.notation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.notation-card{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#fff,#fbfcff);box-shadow:0 8px 20px rgba(44,61,102,.05)}
+.notation-card p{margin:5px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.notation-symbol{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:13px;background:#eeedff;color:#6256d8;font:800 22px Georgia,serif}
+.notation-card h3{margin:0}
+.notation-guide{display:none!important}.heap-active{outline:2px solid #e79a28;outline-offset:2px}
+.treebox{width:100%;min-width:0}
+.tree-svg{display:block;width:100%;height:auto;min-width:0;max-height:260px;overflow:visible}
+.stage{width:100%;min-width:0}
+.diagram{max-width:100%}
+.ds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ds-card{overflow:hidden}
+.code,.pseudo-code{max-width:100%;overflow-x:auto}
+@media(max-width:850px){.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{padding:12px 12px 40px}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}.lesson-tile{min-height:88px;padding:14px 12px;gap:9px;border-radius:16px;font-size:13px}.lesson-tile:before{border-radius:16px 0 0 16px}.tile-mark{flex-basis:30px;height:30px;border-radius:10px;font-size:9px}.ds-grid,.notation-grid{grid-template-columns:1fr}.stage{gap:5px;padding-inline:8px}.bar{min-width:8px}.panel{padding:14px}.tree-svg{max-height:220px}.traversal-card{padding:13px}.traversal-tree .tree-svg{min-width:0}.controls{gap:6px}.controls .btn{flex:1;min-width:0;padding:8px 9px}}
+@media(max-width:360px){.lesson-tile{font-size:12px;padding:12px 9px}.tile-mark{flex-basis:26px;height:26px}.lesson-grid{gap:8px}}
+@media(prefers-reduced-motion:reduce){.lesson-tile{transition:none}.lesson-tile:hover{transform:none}}
+
+
+/* Home page hierarchy and sorting complexity tables */
+.home-intro{max-width:790px;margin:10px auto 30px;text-align:center;padding:30px 28px 25px;border:1px solid #e3e8f4;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(245,248,255,.92));box-shadow:0 14px 36px rgba(39,55,96,.07)}
+.home-intro h1{margin:8px 0 10px}.home-intro .sub{margin:0 auto;max-width:650px}
+.home-section-head{max-width:980px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.home-section-head h2{margin:0}.home-section-head span{font-size:11px;color:var(--muted);font-weight:700}
+.lesson-grid{margin-top:15px!important;max-width:980px}
+.lesson-tile{min-height:96px}
+.complexity-panel h2{margin-bottom:5px}.complexity-panel>p{margin-top:0;color:var(--muted);font-size:12px}
+.complexity-table-wrap{width:100%;overflow-x:auto}.complexity-table-wrap table{min-width:490px}.complexity-table-wrap td:first-child{font-weight:800}
+@media(max-width:560px){.home-intro{padding:23px 16px;margin-top:4px}.home-intro h1{font-size:27px}.home-section-head{padding:0 2px}.lesson-grid{margin-top:12px!important}.complexity-panel{padding:14px}}
+
+
+/* Home page: remove decorative circles and simplify the topic buttons */
+.lesson-tile:after{content:none!important;display:none!important}
+.lesson-tile{
+  min-height:92px;padding:18px 20px;gap:14px;border:1px solid #e3e8f2;
+  border-radius:16px;background:#fff;color:#24314a;
+  box-shadow:0 4px 14px rgba(38,55,96,.045);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.lesson-tile:before{width:4px;border-radius:16px 0 0 16px}
+.lesson-tile:hover{
+  transform:translateY(-3px);border-color:color-mix(in srgb,var(--tile),white 55%);
+  box-shadow:0 10px 24px rgba(38,55,96,.09)
+}
+.tile-mark{
+  flex-basis:34px;height:34px;border-radius:10px;font-size:10px;
+  box-shadow:none;background:color-mix(in srgb,var(--tile),white 12%);
+}
+.lesson-tile:focus-visible{outline:3px solid color-mix(in srgb,var(--tile),white 35%);outline-offset:3px}
+.home-intro{box-shadow:0 8px 24px rgba(39,55,96,.045);border-radius:20px}
+@media(max-width:560px){.lesson-tile{min-height:78px;padding:13px 12px;gap:9px;border-radius:13px}.lesson-tile:before{border-radius:13px 0 0 13px}.tile-mark{flex-basis:29px;height:29px;border-radius:9px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">λ</div><div>Learn DS Easy<small>Data Structures & Algorithms</small></div></div><button class="back" id="back">← Back to topics</button></header>
+<main>
+<section id="home" class="view active">
+ <div class="home-intro">
+  <div class="eyebrow">YOUR INTERACTIVE STUDY GUIDE</div>
+  <h1>Learn Data Structures &amp; Algorithms</h1>
+  <p class="sub">Explore core concepts through clear explanations, step-by-step animations, and interactive examples. Choose a topic to get started.</p>
+ </div>
+ <div class="home-section-head"><h2>Explore topics</h2><span>6 learning modules</span></div>
+ <div class="lesson-grid">
+  <button class="lesson-tile tile-violet" data-open="bubble"><span class="tile-mark">01</span><span>Bubble Sort</span></button>
+  <button class="lesson-tile tile-blue" data-open="insertion"><span class="tile-mark">02</span><span>Insertion Sort</span></button>
+  <button class="lesson-tile tile-coral" data-open="selection"><span class="tile-mark">03</span><span>Selection Sort</span></button>
+  <button class="lesson-tile tile-teal" data-open="structures"><span class="tile-mark">04</span><span>Data Structures</span></button>
+  <button class="lesson-tile tile-pink" data-open="traversals"><span class="tile-mark">05</span><span>Tree Traversals</span></button>
+  <button class="lesson-tile tile-amber" data-open="complexity"><span class="tile-mark">06</span><span>Asymptotic Notations</span></button>
+ </div>
+</section>
+<section id="sorting" class="view">
+ <div class="eyebrow">SORTING / ALGORITHM LIBRARY</div><h1>Sorting Algorithms</h1><p class="sub">Pick an algorithm to see it in action.</p>
+ <div class="item-grid">
+  <button class="item-card" data-open="bubble"><div class="symbol">◉</div><h3>Bubble Sort</h3><p>Compare adjacent elements and swap when needed.</p><span class="go">Open lesson →</span></button>
+  <button class="item-card" data-open="insertion"><div class="symbol">↳</div><h3>Insertion Sort</h3><p>Insert each element into its correct position.</p><span class="go">Open lesson →</span></button>
+  <button class="item-card" data-open="selection"><div class="symbol">▥</div><h3>Selection Sort</h3><p>Repeatedly select the smallest remaining element.</p><span class="go">Open lesson →</span></button>
+ </div>
+</section>
+<section id="structures" class="view">
+ <div class="eyebrow">DATA STRUCTURES / QUICK REFERENCE</div><h1>Data Structures</h1><p class="sub">A quick visual guide to the structures you will use most.</p>
+ <div class="ds-grid">
+  <article class="ds-card"><h3>Array</h3><p>A collection of elements stored in indexed positions. Direct access by index is fast.</p><div class="diagram" id="arrayDiagram"></div><p><b>Typical costs:</b> Access <span class="big">O(1)</span> · Search <span class="big">O(n)</span> · Insert at front <span class="big">O(n)</span></p></article>
+  <article class="ds-card"><h3>Linked List</h3><p>A sequence of nodes. Each node stores data and a reference to the next node.</p><div class="diagram"><div class="cell">12<small>data</small></div><span class="link">→</span><div class="cell">25<small>data</small></div><span class="link">→</span><div class="cell">31<small>data</small></div><span class="link">→</span><div class="cell">NULL</div></div><p><b>Typical costs:</b> Access <span class="big">O(n)</span> · Search <span class="big">O(n)</span> · Insert after known node <span class="big">O(1)</span></p></article>
+  <article class="ds-card"><h3>Stack</h3><p>Follows LIFO: Last In, First Out. Add and remove items at the top.</p><div class="diagram"><div class="stack" id="stackVisual"></div></div><div class="controls"><button class="btn soft" onclick="stackPush()">Push</button><button class="btn plain" onclick="stackPop()">Pop</button><button class="btn plain" onclick="stackReset()">Reset</button></div><div class="status" id="stackStatus"></div><p><b>Typical costs:</b> Push / Pop <span class="big">O(1)</span></p></article>
+  <article class="ds-card"><h3>Queue</h3><p>Follows FIFO: First In, First Out. Add at the rear and remove from the front.</p><div class="diagram"><span class="queue-label">Front</span><div class="queue" id="queueVisual"></div><span class="queue-label">Rear</span></div><div class="controls"><button class="btn soft" onclick="queueAdd()">Enqueue</button><button class="btn plain" onclick="queueRemove()">Dequeue</button><button class="btn plain" onclick="queueReset()">Reset</button></div><div class="status" id="queueStatus"></div><p><b>Typical costs:</b> Enqueue / Dequeue <span class="big">O(1)</span> with a suitable implementation.</p></article>
+  <article class="ds-card"><h3>Tree</h3><p>A hierarchical, non-linear structure made of nodes connected by parent-child relationships.</p><div class="treebox">TREE_SVG</div><p><b>Terms:</b> Root, parent, child, leaf, subtree, height. A binary tree has at most two children per node.</p></article>
+
+  <article class="ds-card accent-violet"><h3>Binary Search Tree</h3><p>Smaller values go left. Larger values go right.</p><div class="treebox"><svg class="tree-svg" viewBox="0 0 520 230" role="img" aria-label="Static binary search tree example"><g fill="none" stroke="#9b91df" stroke-width="3"><path d="M260 34 L130 94 M260 34 L390 94 M130 94 L65 164 M130 94 L195 164 M390 94 L325 164 M390 94 L455 164"/></g><g><circle class="node" cx="260" cy="30" r="20"/><text class="node-text" x="260" y="30">50</text><circle class="node" cx="130" cy="94" r="20"/><text class="node-text" x="130" y="94">30</text><circle class="node" cx="390" cy="94" r="20"/><text class="node-text" x="390" y="94">70</text><circle class="node" cx="65" cy="164" r="20"/><text class="node-text" x="65" y="164">20</text><circle class="node" cx="195" cy="164" r="20"/><text class="node-text" x="195" y="164">40</text><circle class="node" cx="325" cy="164" r="20"/><text class="node-text" x="325" y="164">60</text><circle class="node" cx="455" cy="164" r="20"/><text class="node-text" x="455" y="164">80</text></g></svg></div><div class="note">Example: 30 is left of 50; 70 is right of 50.</div></article>
+  <article class="ds-card accent-cyan"><h3>Heap</h3><p>A complete binary tree. In a max-heap, each parent is greater than or equal to its children.</p><div class="treebox"><svg class="tree-svg" viewBox="0 0 520 210" role="img" aria-label="Static max heap example"><g fill="none" stroke="#24a6b8" stroke-width="3"><path d="M260 32 L130 95 M260 32 L390 95 M130 95 L65 160 M130 95 L195 160 M390 95 L325 160"/></g><g><circle cx="260" cy="30" r="21" fill="#d9f7f4" stroke="#159b9a" stroke-width="3"/><text class="node-text" x="260" y="30">90</text><circle cx="130" cy="95" r="21" fill="#e4f2ff" stroke="#3978dc" stroke-width="3"/><text class="node-text" x="130" y="95">70</text><circle cx="390" cy="95" r="21" fill="#e4f2ff" stroke="#3978dc" stroke-width="3"/><text class="node-text" x="390" y="95">80</text><circle cx="65" cy="160" r="21" fill="#fff0f6" stroke="#e45c91" stroke-width="3"/><text class="node-text" x="65" y="160">40</text><circle cx="195" cy="160" r="21" fill="#fff6e5" stroke="#d58a19" stroke-width="3"/><text class="node-text" x="195" y="160">50</text><circle cx="325" cy="160" r="21" fill="#f0edff" stroke="#7257e8" stroke-width="3"/><text class="node-text" x="325" y="160">60</text></g></svg></div><div class="note">90 is the maximum, so it is at the root.</div></article>
+  <article class="ds-card accent-pink heapify-card"><h3>Heapify</h3><p>Watch one example turn into a max-heap, one comparison and swap at a time.</p><div class="treebox"><svg id="heapifyTree" class="tree-svg" viewBox="0 0 520 230" role="img" aria-label="Heapify example tree"></svg></div><div class="controls"><button class="btn primary" onclick="runHeapify()">▶ Play slowly</button><button class="btn soft" onclick="resetHeap()">↺ Reset</button></div><div class="status" id="heapStatus" aria-live="polite">Start: [4, 10, 3, 5, 1]</div><div class="output" id="heapOutput"></div></article>
+
+ </div>
+</section>
+<section id="complexity" class="view">
+ <div class="eyebrow">ALGORITHM ANALYSIS</div>
+ <h1>Asymptotic Notations</h1>
+ <p class="sub">Notation used to describe how an algorithm's resource use grows as input size increases.</p>
+ <div class="notation-grid">
+  <article class="notation-card n-big-o"><span class="notation-symbol">O</span><div><h3>Big-O · Upper bound</h3><p>f(n) = O(g(n)) means f does not grow faster than g, up to a constant factor, for sufficiently large n.</p></div></article>
+  <article class="notation-card n-big-omega"><span class="notation-symbol">Ω</span><div><h3>Big-Omega · Lower bound</h3><p>f(n) = Ω(g(n)) means f grows at least as fast as g, up to a positive constant factor, for sufficiently large n.</p></div></article>
+  <article class="notation-card n-big-theta"><span class="notation-symbol">Θ</span><div><h3>Big-Theta · Tight bound</h3><p>f(n) = Θ(g(n)) means f is bounded both above and below by constant multiples of g(n).</p></div></article>
+  <article class="notation-card n-little-o"><span class="notation-symbol">o</span><div><h3>Little-o · Strict upper bound</h3><p>f(n) = o(g(n)) means f grows strictly slower than g(n); their ratio approaches zero.</p></div></article>
+  <article class="notation-card n-little-omega"><span class="notation-symbol">ω</span><div><h3>Little-omega · Strict lower bound</h3><p>f(n) = ω(g(n)) means f grows strictly faster than g(n); their ratio grows without bound.</p></div></article>
+ </div>
+</section>
+<section id="traversals" class="view">
+<div class="eyebrow">TREE TRAVERSALS / VISUAL LAB</div>
+<h1>Tree Traversals</h1>
+<p class="sub">Play each traversal separately and compare the visit order.</p>
+<div class="traversal-grid">
+<article class="traversal-card" data-traversal="preorder">
+<div class="traversal-card-head"><div><span class="traversal-index">01</span><h2>Preorder</h2></div><span class="order-pill">Root → Left → Right</span></div>
+<p>Visit the root first, then its left and right subtrees.</p>
+<div class="treebox traversal-tree"><svg class="tree-svg" viewBox="0 0 520 230" role="img" aria-label="Example binary tree">
+<g fill="none" stroke="#cbd5e1" stroke-width="2.5"><path d="M260 34 L130 94 M260 34 L390 94 M130 94 L65 164 M130 94 L195 164 M390 94 L325 164 M390 94 L455 164"/></g>
+<g class="tree-nodes">
+<g data-node="A"><circle class="node" cx="260" cy="30" r="20"/><text class="node-text" x="260" y="30">A</text></g>
+<g data-node="B"><circle class="node" cx="130" cy="94" r="20"/><text class="node-text" x="130" y="94">B</text></g>
+<g data-node="C"><circle class="node" cx="390" cy="94" r="20"/><text class="node-text" x="390" y="94">C</text></g>
+<g data-node="D"><circle class="node" cx="65" cy="164" r="20"/><text class="node-text" x="65" y="164">D</text></g>
+<g data-node="E"><circle class="node" cx="195" cy="164" r="20"/><text class="node-text" x="195" y="164">E</text></g>
+<g data-node="F"><circle class="node" cx="325" cy="164" r="20"/><text class="node-text" x="325" y="164">F</text></g>
+<g data-node="G"><circle class="node" cx="455" cy="164" r="20"/><text class="node-text" x="455" y="164">G</text></g>
+</g></svg></div>
+<div class="traversal-controls"><button class="btn primary" onclick="playOneTraversal('preorder')">▶ Play</button><button class="btn soft" onclick="resetOneTraversal('preorder')">↺ Reset</button></div>
+<div class="status traversal-status" aria-live="polite">Ready to play Preorder.</div><div class="output traversal-output"></div>
+</article>
+<article class="traversal-card" data-traversal="inorder">
+<div class="traversal-card-head"><div><span class="traversal-index">02</span><h2>Inorder</h2></div><span class="order-pill">Left → Root → Right</span></div>
+<p>Visit the left subtree, then the root, then the right subtree. In a BST, this produces sorted order.</p>
+<div class="treebox traversal-tree"><svg class="tree-svg" viewBox="0 0 520 230" role="img" aria-label="Example binary tree">
+<g fill="none" stroke="#cbd5e1" stroke-width="2.5"><path d="M260 34 L130 94 M260 34 L390 94 M130 94 L65 164 M130 94 L195 164 M390 94 L325 164 M390 94 L455 164"/></g>
+<g class="tree-nodes">
+<g data-node="A"><circle class="node" cx="260" cy="30" r="20"/><text class="node-text" x="260" y="30">A</text></g>
+<g data-node="B"><circle class="node" cx="130" cy="94" r="20"/><text class="node-text" x="130" y="94">B</text></g>
+<g data-node="C"><circle class="node" cx="390" cy="94" r="20"/><text class="node-text" x="390" y="94">C</text></g>
+<g data-node="D"><circle class="node" cx="65" cy="164" r="20"/><text class="node-text" x="65" y="164">D</text></g>
+<g data-node="E"><circle class="node" cx="195" cy="164" r="20"/><text class="node-text" x="195" y="164">E</text></g>
+<g data-node="F"><circle class="node" cx="325" cy="164" r="20"/><text class="node-text" x="325" y="164">F</text></g>
+<g data-node="G"><circle class="node" cx="455" cy="164" r="20"/><text class="node-text" x="455" y="164">G</text></g>
+</g></svg></div>
+<div class="traversal-controls"><button class="btn primary" onclick="playOneTraversal('inorder')">▶ Play</button><button class="btn soft" onclick="resetOneTraversal('inorder')">↺ Reset</button></div>
+<div class="status traversal-status" aria-live="polite">Ready to play Inorder.</div><div class="output traversal-output"></div>
+</article>
+<article class="traversal-card" data-traversal="postorder">
+<div class="traversal-card-head"><div><span class="traversal-index">03</span><h2>Postorder</h2></div><span class="order-pill">Left → Right → Root</span></div>
+<p>Visit both subtrees before visiting the root.</p>
+<div class="treebox traversal-tree"><svg class="tree-svg" viewBox="0 0 520 230" role="img" aria-label="Example binary tree">
+<g fill="none" stroke="#cbd5e1" stroke-width="2.5"><path d="M260 34 L130 94 M260 34 L390 94 M130 94 L65 164 M130 94 L195 164 M390 94 L325 164 M390 94 L455 164"/></g>
+<g class="tree-nodes">
+<g data-node="A"><circle class="node" cx="260" cy="30" r="20"/><text class="node-text" x="260" y="30">A</text></g>
+<g data-node="B"><circle class="node" cx="130" cy="94" r="20"/><text class="node-text" x="130" y="94">B</text></g>
+<g data-node="C"><circle class="node" cx="390" cy="94" r="20"/><text class="node-text" x="390" y="94">C</text></g>
+<g data-node="D"><circle class="node" cx="65" cy="164" r="20"/><text class="node-text" x="65" y="164">D</text></g>
+<g data-node="E"><circle class="node" cx="195" cy="164" r="20"/><text class="node-text" x="195" y="164">E</text></g>
+<g data-node="F"><circle class="node" cx="325" cy="164" r="20"/><text class="node-text" x="325" y="164">F</text></g>
+<g data-node="G"><circle class="node" cx="455" cy="164" r="20"/><text class="node-text" x="455" y="164">G</text></g>
+</g></svg></div>
+<div class="traversal-controls"><button class="btn primary" onclick="playOneTraversal('postorder')">▶ Play</button><button class="btn soft" onclick="resetOneTraversal('postorder')">↺ Reset</button></div>
+<div class="status traversal-status" aria-live="polite">Ready to play Postorder.</div><div class="output traversal-output"></div>
+</article>
+<article class="traversal-card" data-traversal="levelorder">
+<div class="traversal-card-head"><div><span class="traversal-index">04</span><h2>Level-order</h2></div><span class="order-pill">Level by level</span></div>
+<p>Visit nodes from top to bottom, left to right. This traversal uses a queue.</p>
+<div class="treebox traversal-tree"><svg class="tree-svg" viewBox="0 0 520 230" role="img" aria-label="Example binary tree">
+<g fill="none" stroke="#cbd5e1" stroke-width="2.5"><path d="M260 34 L130 94 M260 34 L390 94 M130 94 L65 164 M130 94 L195 164 M390 94 L325 164 M390 94 L455 164"/></g>
+<g class="tree-nodes">
+<g data-node="A"><circle class="node" cx="260" cy="30" r="20"/><text class="node-text" x="260" y="30">A</text></g>
+<g data-node="B"><circle class="node" cx="130" cy="94" r="20"/><text class="node-text" x="130" y="94">B</text></g>
+<g data-node="C"><circle class="node" cx="390" cy="94" r="20"/><text class="node-text" x="390" y="94">C</text></g>
+<g data-node="D"><circle class="node" cx="65" cy="164" r="20"/><text class="node-text" x="65" y="164">D</text></g>
+<g data-node="E"><circle class="node" cx="195" cy="164" r="20"/><text class="node-text" x="195" y="164">E</text></g>
+<g data-node="F"><circle class="node" cx="325" cy="164" r="20"/><text class="node-text" x="325" y="164">F</text></g>
+<g data-node="G"><circle class="node" cx="455" cy="164" r="20"/><text class="node-text" x="455" y="164">G</text></g>
+</g></svg></div>
+<div class="traversal-controls"><button class="btn primary" onclick="playOneTraversal('levelorder')">▶ Play</button><button class="btn soft" onclick="resetOneTraversal('levelorder')">↺ Reset</button></div>
+<div class="status traversal-status" aria-live="polite">Ready to play Level-order.</div><div class="output traversal-output"></div>
+</article>
+</div></section>
+
+
+<section id="bubble" class="view sortlesson" data-type="bubble">
+ <div class="eyebrow">SORTING / BUBBLE SORT</div><h1>Bubble Sort</h1><p class="sub">Compare neighbors; swap if they are out of order.</p>
+ <div class="panel sort-visual-panel"><div class="stage sort-stage"></div><div class="controls"><button class="btn primary" onclick="nextSort()">Next step</button><button class="btn soft" onclick="resetSort()">Reset</button><button class="btn plain" onclick="randomSort()">Randomize</button></div><div class="status sort-status"></div></div>
+ <div class="panel pseudocode-panel"><div class="pseudo-head"><h2>Pseudocode</h2><span class="code-tag">ALGORITHM</span></div><pre class="pseudo-code">for i = 0 to n - 1
+    for j = 0 to n - i - 2
+        if A[j] > A[j + 1]
+            swap(A[j], A[j + 1])</pre></div>
+  <div class="panel complexity-panel"><h2>Time Complexity</h2><p>With the early-stop check used in this lesson, an already sorted array finishes in one pass.</p><div class="complexity-table-wrap"><table><thead><tr><th>Case</th><th>Time Complexity</th><th>When it occurs</th></tr></thead><tbody><tr><td>Best</td><td><span class="big">O(n)</span></td><td>Array is already sorted</td></tr><tr><td>Average</td><td><span class="big">O(n²)</span></td><td>Typical unsorted order</td></tr><tr><td>Worst</td><td><span class="big">O(n²)</span></td><td>Array is in reverse order</td></tr></tbody></table></div></div>
+</section>
+<section id="insertion" class="view sortlesson" data-type="insertion">
+ <div class="eyebrow">SORTING / INSERTION SORT</div><h1>Insertion Sort</h1><p class="sub">Take each value and insert it into the sorted left side.</p>
+ <div class="panel sort-visual-panel"><div class="stage sort-stage"></div><div class="controls"><button class="btn primary" onclick="nextSort()">Next step</button><button class="btn soft" onclick="resetSort()">Reset</button><button class="btn plain" onclick="randomSort()">Randomize</button></div><div class="status sort-status"></div></div>
+ <div class="panel pseudocode-panel"><div class="pseudo-head"><h2>Pseudocode</h2><span class="code-tag">ALGORITHM</span></div><pre class="pseudo-code">for i = 1 to n - 1
+    key = A[i]
+    j = i - 1
+    while j >= 0 and A[j] > key
+        A[j + 1] = A[j]
+        j = j - 1
+    A[j + 1] = key</pre></div>
+  <div class="panel complexity-panel"><h2>Time Complexity</h2><p>Insertion Sort shifts larger values to make room for each new element.</p><div class="complexity-table-wrap"><table><thead><tr><th>Case</th><th>Time Complexity</th><th>When it occurs</th></tr></thead><tbody><tr><td>Best</td><td><span class="big">O(n)</span></td><td>Array is already sorted</td></tr><tr><td>Average</td><td><span class="big">O(n²)</span></td><td>Typical unsorted order</td></tr><tr><td>Worst</td><td><span class="big">O(n²)</span></td><td>Array is in reverse order</td></tr></tbody></table></div></div>
+</section>
+<section id="selection" class="view sortlesson" data-type="selection">
+ <div class="eyebrow">SORTING / SELECTION SORT</div><h1>Selection Sort</h1><p class="sub">Find the smallest remaining value and move it left.</p>
+ <div class="panel sort-visual-panel"><div class="stage sort-stage"></div><div class="controls"><button class="btn primary" onclick="nextSort()">Next step</button><button class="btn soft" onclick="resetSort()">Reset</button><button class="btn plain" onclick="randomSort()">Randomize</button></div><div class="status sort-status"></div></div>
+ <div class="panel pseudocode-panel"><div class="pseudo-head"><h2>Pseudocode</h2><span class="code-tag">ALGORITHM</span></div><pre class="pseudo-code">for i = 0 to n - 2
+    minIndex = i
+    for j = i + 1 to n - 1
+        if A[j] < A[minIndex]
+            minIndex = j
+    swap(A[i], A[minIndex])</pre></div>
+  <div class="panel complexity-panel"><h2>Time Complexity</h2><p>Selection Sort scans the remaining unsorted portion on every pass, regardless of the initial order.</p><div class="complexity-table-wrap"><table><thead><tr><th>Case</th><th>Time Complexity</th><th>When it occurs</th></tr></thead><tbody><tr><td>Best</td><td><span class="big">O(n²)</span></td><td>Even when already sorted</td></tr><tr><td>Average</td><td><span class="big">O(n²)</span></td><td>Typical unsorted order</td></tr><tr><td>Worst</td><td><span class="big">O(n²)</span></td><td>Array is in reverse order</td></tr></tbody></table></div></div>
+</section>
+
+</main><footer>© 2026 Learn DS Easy. All rights reserved. · Educational resource</footer></div>
+<script>
+const treeSvg=`<svg class="tree-svg" viewBox="0 0 520 230" role="img" aria-label="Example binary tree"><g stroke="#c5c1e9" stroke-width="2" fill="none"><path d="M260 34 L130 94 M260 34 L390 94 M130 94 L65 164 M130 94 L195 164 M390 94 L325 164 M390 94 L455 164"/></g><g id="treeNodes"><g data-node="A"><circle class="node" cx="260" cy="30" r="20"/><text class="node-text" x="260" y="30">A</text></g><g data-node="B"><circle class="node" cx="130" cy="94" r="20"/><text class="node-text" x="130" y="94">B</text></g><g data-node="C"><circle class="node" cx="390" cy="94" r="20"/><text class="node-text" x="390" y="94">C</text></g><g data-node="D"><circle class="node" cx="65" cy="164" r="20"/><text class="node-text" x="65" y="164">D</text></g><g data-node="E"><circle class="node" cx="195" cy="164" r="20"/><text class="node-text" x="195" y="164">E</text></g><g data-node="F"><circle class="node" cx="325" cy="164" r="20"/><text class="node-text" x="325" y="164">F</text></g><g data-node="G"><circle class="node" cx="455" cy="164" r="20"/><text class="node-text" x="455" y="164">G</text></g></g></svg>`;
+document.querySelectorAll('.treebox').forEach(el=>{if(el.textContent.trim()==='TREE_SVG')el.innerHTML=treeSvg;});
+let current='home',parent='home';
+function show(id,from){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));parent=from||'home';current=id;document.getElementById('back').style.display=id==='home'?'none':'inline-block';window.scrollTo({top:0,behavior:'smooth'});if(document.getElementById(id)?.classList.contains('sortlesson'))initSort();if(id==='traversals')resetAllTraversalCards();}
+document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>show(b.dataset.group,'home'));
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>show(b.dataset.open,document.querySelector('.view.active').id));
+document.getElementById('back').onclick=()=>show(parent==='home'?'home':parent,'home');
+let sortValues=[7,3,9,2,6,1,8],sortSteps=[],sortIndex=0;
+function makeSortSteps(){let a=[...sortValues],type=document.querySelector('#'+current)?.dataset.type;sortSteps=[];const save=(active=[],done=[])=>sortSteps.push({a:[...a],active:[...active],done:[...done]});save();
+if(type==='bubble'){for(let i=0;i<a.length;i++){let swapped=false;for(let j=0;j<a.length-i-1;j++){if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];swapped=true;}save([j,j+1],Array.from({length:i},(_,k)=>a.length-1-k));}if(!swapped)break;}}
+if(type==='insertion'){for(let i=1;i<a.length;i++){let key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;save([j+1,i]);}a[j+1]=key;save([j+1],Array.from({length:i+1},(_,k)=>k));}}
+if(type==='selection'){for(let i=0;i<a.length-1;i++){let m=i;for(let j=i+1;j<a.length;j++){if(a[j]<a[m])m=j;save([m,j],Array.from({length:i},(_,k)=>k));}if(m!==i)[a[i],a[m]]=[a[m],a[i]];save([i],Array.from({length:i+1},(_,k)=>k));}}
+save([],Array.from({length:a.length},(_,k)=>k));sortIndex=0;drawSort();}
+function drawSort(){let stage=document.querySelector('#'+current+' .sort-stage');if(!stage)return;let s=sortSteps[Math.min(sortIndex,sortSteps.length-1)];stage.innerHTML='';s.a.forEach((v,i)=>{let b=document.createElement('div');b.className='bar'+(s.active.includes(i)?' active':'')+(s.done.includes(i)?' done':'');b.style.height=(v*17)+'px';let n=document.createElement('span');n.textContent=v;b.appendChild(n);stage.appendChild(b);});document.querySelector('#'+current+' .sort-status').textContent=sortIndex===sortSteps.length-1?'Sorting complete.':`Step ${sortIndex} of ${sortSteps.length-1}; orange bars are being examined.`;}
+function initSort(){sortValues=[7,3,9,2,6,1,8];makeSortSteps();}
+function nextSort(){if(sortIndex<sortSteps.length-1)sortIndex++;drawSort();}
+function resetSort(){sortIndex=0;drawSort();}
+function randomSort(){sortValues=Array.from({length:7},()=>Math.floor(Math.random()*9)+1);makeSortSteps();}
+const visitOrders={
+preorder:['A','B','D','E','C','F','G'],
+inorder:['D','B','E','A','F','C','G'],
+postorder:['D','E','B','F','G','C','A'],
+levelorder:['A','B','C','D','E','F','G']
+};
+const traversalStates={};
+function renderOneTraversal(id){
+ const card=document.querySelector(`[data-traversal="${id}"]`);
+ if(!card)return;
+ const order=visitOrders[id],state=traversalStates[id]||{step:0};
+ card.querySelectorAll('.node').forEach(n=>n.classList.remove('current','visited'));
+ order.slice(0,state.step).forEach(v=>card.querySelector(`[data-node="${v}"] .node`)?.classList.add('visited'));
+ if(state.step<order.length)card.querySelector(`[data-node="${order[state.step]}"] .node`)?.classList.add('current');
+ card.querySelector('.traversal-output').innerHTML=order.slice(0,state.step).map((v,i)=>`<span>${i+1}. ${v}</span>`).join('');
+ card.querySelector('.traversal-status').textContent=state.step>=order.length
+  ? `Complete: ${order.join(' → ')}`
+  : `Step ${state.step+1} of ${order.length} · Next node: ${order[state.step]}`;
+}
+function resetOneTraversal(id){
+ const state=traversalStates[id];
+ if(state?.timer)clearInterval(state.timer);
+ traversalStates[id]={step:0,timer:null};
+ renderOneTraversal(id);
+}
+function playOneTraversal(id){
+ let state=traversalStates[id];
+ if(state?.timer){clearInterval(state.timer);state.timer=null;return;}
+ if(!state||state.step>=visitOrders[id].length){state={step:0,timer:null};traversalStates[id]=state;}
+ renderOneTraversal(id);
+ state.timer=setInterval(()=>{
+  state.step++;
+  renderOneTraversal(id);
+  if(state.step>=visitOrders[id].length){clearInterval(state.timer);state.timer=null;}
+ },700);
+}
+function resetAllTraversalCards(){Object.keys(visitOrders).forEach(resetOneTraversal);}
+const arrVals=[14,27,8,35,19,42];function drawArray(){let el=document.getElementById('arrayDiagram');if(!el)return;el.innerHTML='';arrVals.forEach((v,i)=>{let c=document.createElement('div');c.className='cell';c.innerHTML=v+'<small>index '+i+'</small>';el.appendChild(c);});}drawArray();
+let stackItems=[10,20,30],stackNext=40;function drawStack(){let el=document.getElementById('stackVisual');if(!el)return;el.innerHTML='';stackItems.forEach(v=>{let c=document.createElement('div');c.className='cell';c.textContent=v;el.appendChild(c);});document.getElementById('stackStatus').textContent=stackItems.length?'Top element: '+stackItems[stackItems.length-1]:'The stack is empty.';}
+function stackPush(){if(stackItems.length<5)stackItems.push(stackNext++);drawStack();}function stackPop(){if(stackItems.length)stackItems.pop();drawStack();}function stackReset(){stackItems=[10,20,30];stackNext=40;drawStack();}drawStack();
+let queueItems=[10,20,30],queueNext=40;function drawQueue(){let el=document.getElementById('queueVisual');if(!el)return;el.innerHTML='';queueItems.forEach(v=>{let c=document.createElement('div');c.className='cell';c.textContent=v;el.appendChild(c);});document.getElementById('queueStatus').textContent=queueItems.length?'Front = '+queueItems[0]+' · Rear = '+queueItems[queueItems.length-1]:'The queue is empty.';}
+function queueAdd(){if(queueItems.length<6)queueItems.push(queueNext++);drawQueue();}function queueRemove(){if(queueItems.length)queueItems.shift();drawQueue();}function queueReset(){queueItems=[10,20,30];queueNext=40;drawQueue();}drawQueue();
+
+// Bottom-up max-heap construction: compare, explain, then swap only when needed.
+const heapStart=[4,10,3,5,1];
+let heapTimer=null;
+const heapPos=[{x:260,y:38},{x:130,y:112},{x:390,y:112},{x:65,y:188},{x:195,y:188}];
+function drawHeapTree(values,active=[],swapPair=[]){
+ const svg=document.getElementById('heapifyTree');if(!svg)return;
+ const edges=[[0,1],[0,2],[1,3],[1,4]];
+ let html='<g fill="none" stroke="#a9b5d0" stroke-width="3" stroke-linecap="round">';
+ edges.forEach(([a,b])=>{const p=heapPos[a],q=heapPos[b];html+=`<path d="M${p.x} ${p.y+23} L${q.x} ${q.y-23}"/>`;});
+ html+='</g>';
+ values.forEach((v,i)=>{const p=heapPos[i];let fill='#f0edff',stroke='#7257e8';
+  if(active.includes(i)){fill='#fff0d4';stroke='#e79a28';}
+  if(swapPair.includes(i)){fill='#dff7ed';stroke='#159b7d';}
+  html+=`<g><circle cx="${p.x}" cy="${p.y}" r="23" fill="${fill}" stroke="${stroke}" stroke-width="3"/><text class="node-text" x="${p.x}" y="${p.y}">${v}</text><text x="${p.x}" y="${p.y+39}" text-anchor="middle" font-size="10" fill="#77849a">index ${i}</text></g>`;
+ });
+ svg.innerHTML=html;
+ const out=document.getElementById('heapOutput');
+ if(out)out.innerHTML=values.map((v,i)=>`<span class="${active.includes(i)?'heap-active':''}">${v}</span>`).join('');
+}
+function resetHeap(){
+ if(heapTimer)clearInterval(heapTimer);heapTimer=null;
+ drawHeapTree([...heapStart]);
+ const st=document.getElementById('heapStatus');if(st)st.textContent='Initial array: [4, 10, 3, 5, 1]. We start at the last parent (index 1).';
+}
+function runHeapify(){
+ if(heapTimer)clearInterval(heapTimer);heapTimer=null;
+ const a=[...heapStart],frames=[];
+ const add=(active,msg,swapPair=[])=>frames.push({a:[...a],active:[...active],swapPair:[...swapPair],msg});
+ add([],'Start with [4, 10, 3, 5, 1]. A max-heap requires every parent to be at least as large as its children.');
+ // Heapify index 1: its children are 5 and 1, so 10 stays.
+ add([1,3,4],'Index 1: compare parent 10 with children 5 and 1. The parent is already largest.');
+ // Heapify index 0: 10 is the largest child, so swap it with 4.
+ add([0,1,2],'Index 0: compare parent 4 with children 10 and 3. The largest value is 10.');
+ [a[0],a[1]]=[a[1],a[0]];
+ add([],'Swap 4 and 10. The array is now [10, 4, 3, 5, 1].',[0,1]);
+ add([1,3,4],'Continue sifting down at index 1: compare 4 with children 5 and 1. The largest is 5.');
+ [a[1],a[3]]=[a[3],a[1]];
+ add([],'Swap 4 and 5. The array is now [10, 5, 3, 4, 1].',[1,3]);
+ add([1],'Index 3 has no children, so the sift-down is finished.');
+ add([],'Finished: [10, 5, 3, 4, 1] is a valid max-heap.');
+ let k=0;
+ const tick=()=>{
+  const f=frames[k];drawHeapTree(f.a,f.active,f.swapPair);
+  const st=document.getElementById('heapStatus');
+  if(st)st.textContent=`Step ${k+1} of ${frames.length} — ${f.msg}`;
+  k++;
+  if(k>=frames.length){clearInterval(heapTimer);heapTimer=null;}
+ };
+ tick();
+ heapTimer=setInterval(tick,2200);
+}
+resetHeap();
+</script></body></html>
